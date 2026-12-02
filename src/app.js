@@ -5,6 +5,7 @@ const path = require('path');
 
 const conectarBanco = require('./config/database');
 const clienteRoutes = require('./routes/clienteRoutes');
+const produtoRoutes = require('./routes/produtoRoutes');
 
 const app = express();
 
@@ -23,6 +24,8 @@ app.get('/', (req, res) => {
 });
 
 app.use('/clientes', clienteRoutes);
+
+app.use('/produtos', produtoRoutes);
 
 app.use((req, res) => {
     res.status(404).send('Página não encontrada.');

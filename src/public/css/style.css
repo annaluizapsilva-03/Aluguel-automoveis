@@ -151,24 +151,6 @@ input:focus {
     color: #b42318;
 }
 
-@media (max-width: 650px) {
-    .topo {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .grade {
-        grid-template-columns: 1fr;
-    }
-
-    .inteira {
-        grid-column: auto;
-    }
-
-    .tabela-wrap {
-        overflow-x: auto;
-    }
-}
 .produtos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -217,4 +199,23 @@ input:focus {
 
 .acoes a {
     color: #176b57;
+}
+
+@media (max-width: 650px) {
+    .topo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .grade {
+        grid-template-columns: 1fr;
+    }
+
+    .inteira {
+        grid-column: auto;
+    }
+
+    .tabela-wrap {
+        overflow-x: auto;
+    }
 }
