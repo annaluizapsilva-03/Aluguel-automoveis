@@ -1,4 +1,4 @@
-// Mensagens temporárias (sucesso/erro) guardadas na sessão e exibidas uma vez.
+
 function flash(req, res, next) {
     req.flash = (tipo, mensagem) => {
         req.session.flash = req.session.flash || [];

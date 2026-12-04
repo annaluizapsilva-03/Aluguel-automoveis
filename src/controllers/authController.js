@@ -20,7 +20,7 @@ async function login(req, res) {
 
     const retorno = req.session.retorno;
 
-    // Regenera a sessão após o login (evita fixação de sessão).
+    
     return req.session.regenerate(erroSessao => {
         if (erroSessao) {
             throw erroSessao;
@@ -109,7 +109,7 @@ async function cadastrarAgente(req, res) {
     }
 }
 
-// Após o cadastro o usuário já entra no sistema.
+
 function iniciarSessao(req, res, usuario) {
     return req.session.regenerate(erroSessao => {
         if (erroSessao) {

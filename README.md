@@ -328,9 +328,6 @@ A aplicação **não foi publicada** nesta entrega. Para publicar em um serviço
 |---|---|
 | ![Pendentes](docs/img/agente-pendentes.png) | ![Avaliação](docs/img/agente-avaliacao.png) |
 
-| Contratos de crédito (banco) |
-|---|
-| ![Contratos](docs/img/banco-contratos.png) |
 
 ---
 

@@ -7,7 +7,7 @@ function ehProprio(req) {
     return String(req.usuario._id) === String(req.params.id);
 }
 
-// Apenas o próprio cliente altera/exclui seus dados (HU02).
+
 function exigirProprio(req) {
     if (req.usuario.perfil !== PERFIL.CLIENTE || !ehProprio(req)) {
         throw new ErroNegocio('Você só pode alterar os seus próprios dados.', 403);
@@ -21,7 +21,7 @@ async function listar(req, res) {
 }
 
 async function detalhar(req, res, next) {
-    // Agentes consultam qualquer cliente (análise financeira); o cliente, só a si mesmo.
+    
     if (req.usuario.perfil === PERFIL.CLIENTE && !ehProprio(req)) {
         return next(new ErroNegocio('Você só pode consultar os seus próprios dados.', 403));
     }
@@ -99,7 +99,7 @@ async function excluir(req, res, next) {
             return next(Object.assign(new Error('Cliente não encontrado.'), { status: 404 }));
         }
 
-        // A conta foi removida: encerra a sessão.
+        
         return req.session.destroy(() => {
             res.clearCookie('alugo.sid');
             res.redirect('/login');

@@ -2,7 +2,7 @@ const formatadores = require('../utils/formatadores');
 const { ROTULOS, STATUS_PEDIDO, PERFIL, TIPO_AGENTE, SITUACAO_CREDITO } = require('../utils/constantes');
 const regras = require('../utils/regrasPedido');
 
-// Variáveis e helpers disponíveis em todas as views.
+
 function locals(req, res, next) {
     res.locals.fmt = formatadores;
     res.locals.ROTULOS = ROTULOS;

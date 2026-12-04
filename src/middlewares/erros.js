@@ -8,8 +8,7 @@ function naoEncontrado(req, res) {
     });
 }
 
-// Último middleware: converte qualquer erro em uma página amigável.
-// eslint-disable-next-line no-unused-vars
+
 function tratarErros(erro, req, res, next) {
     const status = erro.status || (erro.name === 'ErroNegocio' ? 400 : 500);
 

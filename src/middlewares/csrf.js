@@ -9,7 +9,7 @@ function iguais(a, b) {
     return bufA.length === bufB.length && crypto.timingSafeEqual(bufA, bufB);
 }
 
-// Proteção CSRF por token de sessão: todo formulário POST envia o campo "_csrf".
+
 function csrf(req, res, next) {
     if (!req.session.csrfToken) {
         req.session.csrfToken = crypto.randomBytes(24).toString('hex');

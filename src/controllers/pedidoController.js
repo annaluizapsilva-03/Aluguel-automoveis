@@ -8,7 +8,7 @@ function naoEncontrado() {
     return Object.assign(new Error('Pedido não encontrado.'), { status: 404 });
 }
 
-// Cliente: seus pedidos. Agente: todos os pedidos, com filtro por status.
+
 async function listar(req, res) {
     if (req.usuario.perfil === PERFIL.CLIENTE) {
         const pedidos = await pedidoService.listarDoCliente(req.usuario._id);
@@ -35,7 +35,7 @@ async function listar(req, res) {
     });
 }
 
-// HU11: pedidos aguardando avaliação.
+
 async function pendentes(req, res) {
     const pedidos = await pedidoService.listarPendentes();
 
