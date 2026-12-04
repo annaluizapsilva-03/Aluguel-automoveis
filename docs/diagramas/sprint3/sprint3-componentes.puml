@@ -1,0 +1,59 @@
+@startuml sprint3-componentes
+title Diagrama de Componentes - Sprint 3
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam component {
+  BackgroundColor #D8F2E3
+  BorderColor #176B57
+}
+skinparam node {
+  BackgroundColor #F5F5F5
+  BorderColor #3F6EA8
+}
+skinparam database {
+  BackgroundColor #FFF4D6
+  BorderColor #B8860B
+}
+
+node "Navegador do usuário" {
+  component "Páginas HTML + CSS" as Browser
+}
+
+node "Servidor Node.js (Express)" {
+  component "Rotas\n(auth, cliente, agente,\nautomóvel, pedido, contrato)" as Rotas
+  component "Middlewares\n(sessão, CSRF, flash,\nautenticação, perfil, erros)" as Mid
+  component "Controllers\n(auth, home, cliente, agente,\nautomóvel, pedido, contrato)" as Ctrl
+  component "Views EJS\n(templates e partials)" as Views
+  component "Services\n(cliente, agente, automóvel,\npedido, contrato, auth)" as Serv
+  component "Utils\n(validação, formatação,\nregras do pedido, erros)" as Utils
+  component "Models Mongoose\n(Usuario, Cliente, Agente, Automovel,\nPedidoAluguel, AvaliacaoFinanceira,\nContratoCredito)" as Models
+  component "Config\n(.env e conexão)" as Config
+}
+
+node "Ferramentas de desenvolvimento" {
+  component "Seed\n(dados de exemplo)" as Seed
+  component "Testes\n(Jest e Supertest)" as Testes
+}
+
+database "MongoDB" as Mongo {
+  [usuarios]
+  [automoveis]
+  [pedidos]
+  [avaliacoes]
+  [contratos_credito]
+  [sessions]
+}
+
+Browser <--> Rotas : HTTP
+Rotas --> Mid
+Rotas --> Ctrl
+Ctrl --> Views : render
+Ctrl --> Serv
+Serv --> Utils
+Serv --> Models
+Models --> Config
+Mid ..> Mongo : sessões\n(connect-mongo)
+Models --> Mongo : Mongoose
+Seed ..> Serv : usa
+Testes ..> Rotas : requisições HTTP
+@enduml

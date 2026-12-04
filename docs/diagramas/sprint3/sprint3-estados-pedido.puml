@@ -1,0 +1,25 @@
+@startuml sprint3-estados-pedido
+title Ciclo de vida do Pedido de Aluguel (StatusPedido)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam state {
+  BackgroundColor #D8F2E3
+  BorderColor #176B57
+}
+
+[*] --> EM_ANALISE : cliente cria o pedido
+EM_ANALISE --> EM_ANALISE : cliente edita (HU09)
+EM_ANALISE --> APROVADO : agente avalia: aprovado\n(registra agente, data e justificativa)
+EM_ANALISE --> REPROVADO : agente avalia: reprovado
+EM_ANALISE --> CANCELADO : cliente cancela
+APROVADO --> CONTRATO_EM_EXECUCAO : agente confirma a execução
+APROVADO --> CANCELADO : cliente cancela\n(crédito vinculado também é cancelado)
+REPROVADO --> [*]
+CANCELADO --> [*]
+CONTRATO_EM_EXECUCAO --> [*]
+
+note right of CANCELADO
+  RN03: pedido cancelado nunca
+  é aprovado nem executado
+end note
+@enduml

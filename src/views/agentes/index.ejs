@@ -1,0 +1,28 @@
+<%- include('../partials/topo') %>
+<div class="topo">
+    <div>
+        <p class="marca">ALUGÔ</p>
+        <h1>Agentes cadastrados</h1>
+        <p class="subtitulo">Empresas e bancos responsáveis pela análise dos pedidos.</p>
+    </div>
+</div>
+
+<div class="tabela-wrap">
+    <table>
+        <thead>
+            <tr><th>Nome</th><th>Tipo</th><th>CNPJ</th><th>Endereço</th><th></th></tr>
+        </thead>
+        <tbody>
+            <% agentes.forEach(a => { %>
+                <tr>
+                    <td><%= a.nome %></td>
+                    <td><%= fmt.rotulo('tipoAgente', a.tipo) %></td>
+                    <td><%= fmt.cnpj(a.cnpj) %></td>
+                    <td><%= a.endereco %></td>
+                    <td><a href="/agentes/<%= a._id %>">Consultar</a></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+<%- include('../partials/rodape') %>

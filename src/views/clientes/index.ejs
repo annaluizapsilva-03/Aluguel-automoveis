@@ -1,0 +1,43 @@
+<%- include('../partials/topo') %>
+<div class="topo">
+    <div>
+        <p class="marca">ALUGÔ</p>
+        <h1>Clientes cadastrados</h1>
+        <p class="subtitulo">Consulta para apoiar a análise financeira dos pedidos.</p>
+    </div>
+</div>
+
+<% if (clientes.length === 0) { %>
+    <section class="vazio">
+        <h2>Nenhum cliente cadastrado</h2>
+        <p>Os clientes se cadastram na tela de criação de conta.</p>
+    </section>
+<% } else { %>
+    <div class="tabela-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>Profissão</th>
+                    <th>Vínculos</th>
+                    <th>Renda total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <% clientes.forEach(c => { %>
+                    <tr>
+                        <td><%= c.nome %></td>
+                        <td><%= fmt.cpf(c.cpf) %></td>
+                        <td><%= c.profissao %></td>
+                        <td><%= c.rendimentos.length %></td>
+                        <td><%= fmt.moeda(c.rendaTotal) %></td>
+                        <td><a href="/clientes/<%= c._id %>">Consultar</a></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+<% } %>
+<%- include('../partials/rodape') %>

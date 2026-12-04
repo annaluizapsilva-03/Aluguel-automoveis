@@ -1,0 +1,58 @@
+@startuml sprint3-casos-de-uso
+title Diagrama de Casos de Uso - Sprint 3
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor #D8F2E3
+  BorderColor #176B57
+}
+skinparam actorBorderColor #176B57
+
+actor Visitante
+actor Cliente
+actor Agente
+actor "Agente Banco" as Banco
+
+Agente <|-- Banco
+
+rectangle "Sistema Alugô" {
+  usecase "UC01 Cadastrar-se\n(cliente ou agente)" as UC01
+  usecase "UC02 Entrar / Sair" as UC02
+  usecase "UC03 Manter dados do cliente\n(consultar, editar, excluir)" as UC03
+  usecase "UC04 Manter dados do agente\n(consultar, editar, excluir)" as UC04
+  usecase "UC05 Manter automóveis\n(CRUD)" as UC05
+  usecase "UC06 Criar pedido de aluguel" as UC06
+  usecase "UC07 Consultar pedidos e status\n(histórico)" as UC07
+  usecase "UC08 Editar pedido\n(em análise)" as UC08
+  usecase "UC09 Cancelar pedido" as UC09
+  usecase "UC10 Consultar pedidos pendentes" as UC10
+  usecase "UC11 Avaliar financeiramente\n(aprovar ou reprovar)" as UC11
+  usecase "UC12 Confirmar execução\ndo contrato" as UC12
+  usecase "UC13 Consultar clientes" as UC13
+  usecase "UC14 Manter contrato de crédito\n(CRUD)" as UC14
+}
+
+Visitante --> UC01
+Visitante --> UC02
+Cliente --> UC02
+Cliente --> UC03
+Cliente --> UC05
+Cliente --> UC06
+Cliente --> UC07
+Cliente --> UC08
+Cliente --> UC09
+Agente --> UC02
+Agente --> UC04
+Agente --> UC05
+Agente --> UC07
+Agente --> UC10
+Agente --> UC11
+Agente --> UC12
+Agente --> UC13
+Banco --> UC14
+
+UC11 ..> UC10 : <<include>>
+UC12 ..> UC11 : <<extend>>
+UC06 ..> UC02 : <<include>>
+@enduml

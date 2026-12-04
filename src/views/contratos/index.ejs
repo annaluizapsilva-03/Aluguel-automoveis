@@ -1,0 +1,41 @@
+<%- include('../partials/topo') %>
+<div class="topo">
+    <div>
+        <p class="marca">ALUGÔ</p>
+        <h1>Contratos de crédito</h1>
+        <p class="subtitulo">
+            <%= usuario.perfil === PERFIL.CLIENTE
+                ? 'Contratos associados aos seus pedidos.'
+                : 'Contratos concedidos pelo seu banco. Para criar um, abra um pedido aprovado.' %>
+        </p>
+    </div>
+    <% if (usuario.perfil === PERFIL.AGENTE) { %>
+        <a class="botao" href="/pedidos?status=APROVADO">Pedidos aprovados</a>
+    <% } %>
+</div>
+
+<% if (contratos.length === 0) { %>
+    <section class="vazio"><h2>Nenhum contrato de crédito</h2></section>
+<% } else { %>
+    <div class="tabela-wrap">
+        <table>
+            <thead>
+                <tr><th>Cliente</th><th>Automóvel</th><th>Banco</th><th>Valor</th><th>Prazo</th><th>Situação</th><th></th></tr>
+            </thead>
+            <tbody>
+                <% contratos.forEach(ct => { %>
+                    <tr>
+                        <td><%= ct.pedido.cliente.nome %></td>
+                        <td><%= ct.pedido.automovel.marca %> <%= ct.pedido.automovel.modelo %></td>
+                        <td><%= ct.banco.nome %></td>
+                        <td><%= fmt.moeda(ct.valorFinanciado) %></td>
+                        <td><%= ct.prazoMeses %> m</td>
+                        <td><span class="<%= fmt.classeStatus(ct.situacao) %>"><%= fmt.rotulo('situacaoCredito', ct.situacao) %></span></td>
+                        <td><a href="/contratos/<%= ct._id %>">Abrir</a></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+<% } %>
+<%- include('../partials/rodape') %>

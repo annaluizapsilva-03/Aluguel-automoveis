@@ -1,0 +1,65 @@
+<%- include('../partials/topo', { largura: 'medio' }) %>
+<% const edicao = modo === 'edicao'; %>
+
+<a class="voltar" href="<%= edicao ? '/agentes/' + agente._id : '/cadastro' %>">← Voltar</a>
+
+<section class="formulario">
+    <p class="marca">ALUGÔ</p>
+    <h1><%= titulo %></h1>
+
+    <% if (erro) { %>
+        <p class="alerta"><%= erro %></p>
+    <% } %>
+
+    <form action="<%= acao %>" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+        <h2 style="margin-top:8px">Instituição</h2>
+        <div class="grade">
+            <label>Nome da empresa ou banco
+                <input name="nome" required value="<%= agente.nome || '' %>">
+            </label>
+
+            <label>Tipo
+                <% if (edicao) { %>
+                    <input value="<%= fmt.rotulo('tipoAgente', agente.tipo) %>" disabled>
+                <% } else { %>
+                    <select name="tipo" required>
+                        <option value="">Selecione…</option>
+                        <option value="EMPRESA" <%= agente.tipo === 'EMPRESA' ? 'selected' : '' %>>Empresa</option>
+                        <option value="BANCO" <%= agente.tipo === 'BANCO' ? 'selected' : '' %>>Banco</option>
+                    </select>
+                <% } %>
+            </label>
+
+            <label>CNPJ
+                <input name="cnpj" required maxlength="18" inputmode="numeric"
+                       placeholder="00.000.000/0000-00" value="<%= agente.cnpj ? fmt.cnpj(agente.cnpj) : '' %>">
+            </label>
+
+            <label>Endereço
+                <input name="endereco" required value="<%= agente.endereco || '' %>">
+            </label>
+
+            <label class="inteira">E-mail (usado para entrar)
+                <input type="email" name="email" required value="<%= agente.email || '' %>">
+            </label>
+        </div>
+
+        <h2><%= edicao ? 'Alterar senha' : 'Senha de acesso' %></h2>
+        <% if (edicao) { %>
+            <p class="ajuda">Deixe em branco para manter a senha atual. O tipo da instituição não pode ser alterado.</p>
+        <% } %>
+        <div class="grade">
+            <label>Senha (mínimo 8 caracteres)
+                <input type="password" name="senha" minlength="8" autocomplete="new-password" <%= edicao ? '' : 'required' %>>
+            </label>
+            <label>Confirmar senha
+                <input type="password" name="confirmacaoSenha" minlength="8" autocomplete="new-password" <%= edicao ? '' : 'required' %>>
+            </label>
+        </div>
+
+        <button class="botao" type="submit"><%= edicao ? 'Salvar alterações' : 'Cadastrar' %></button>
+    </form>
+</section>
+<%- include('../partials/rodape') %>

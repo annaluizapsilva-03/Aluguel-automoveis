@@ -1,0 +1,67 @@
+<%- include('../partials/topo') %>
+<% const ehCliente = usuario.perfil === PERFIL.CLIENTE; %>
+
+<div class="topo">
+    <div>
+        <p class="marca">ALUGÔ</p>
+        <h1>Olá, <%= usuario.nome.split(' ')[0] %>!</h1>
+        <p class="subtitulo">
+            <%= ehCliente
+                ? 'Acompanhe seus pedidos de aluguel.'
+                : 'Analise os pedidos e acompanhe os contratos.' %>
+        </p>
+    </div>
+
+    <% if (ehCliente) { %>
+        <a class="botao" href="/pedidos/novo">Novo pedido de aluguel</a>
+    <% } else { %>
+        <a class="botao" href="/pedidos/pendentes">Ver pendentes (<%= resumo.EM_ANALISE %>)</a>
+    <% } %>
+</div>
+
+<section class="resumo">
+    <% Object.keys(STATUS).forEach(chave => { %>
+        <a href="/pedidos<%= ehCliente ? '' : '?status=' + chave %>">
+            <strong><%= resumo[chave] %></strong>
+            <span><%= fmt.rotulo('statusPedido', chave) %></span>
+        </a>
+    <% }) %>
+</section>
+
+<h2><%= ehCliente ? 'Pedidos recentes' : 'Aguardando avaliação' %></h2>
+
+<% if (recentes.length === 0) { %>
+    <section class="vazio">
+        <h3><%= ehCliente ? 'Você ainda não fez nenhum pedido' : 'Nenhum pedido pendente' %></h3>
+        <% if (ehCliente) { %>
+            <p>Escolha um automóvel e crie o seu primeiro pedido.</p>
+            <a class="botao" href="/automoveis">Ver automóveis</a>
+        <% } %>
+    </section>
+<% } else { %>
+    <div class="tabela-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <% if (!ehCliente) { %><th>Cliente</th><% } %>
+                    <th>Automóvel</th>
+                    <th>Período</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <% recentes.forEach(p => { %>
+                    <tr>
+                        <% if (!ehCliente) { %><td><%= p.cliente.nome %></td><% } %>
+                        <td><%= p.automovel.marca %> <%= p.automovel.modelo %></td>
+                        <td><%= fmt.data(p.dataInicio) %> a <%= fmt.data(p.dataFim) %></td>
+                        <td><span class="<%= fmt.classeStatus(p.status) %>"><%= fmt.rotulo('statusPedido', p.status) %></span></td>
+                        <td><a href="/pedidos/<%= p._id %>">Abrir</a></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+<% } %>
+<%- include('../partials/rodape') %>

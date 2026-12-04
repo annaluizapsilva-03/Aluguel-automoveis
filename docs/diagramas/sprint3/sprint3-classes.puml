@@ -1,0 +1,151 @@
+@startuml sprint3-classes
+title Diagrama de Classes - Sprint 3 (versão final, coerente com o código)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam class {
+  BackgroundColor #D8F2E3
+  BorderColor #176B57
+  ArrowColor #333333
+}
+skinparam stereotypeCBackgroundColor #FFF4D6
+hide empty members
+
+abstract class Usuario {
+  - id : ObjectId
+  - nome : String
+  - email : String {unique}
+  - senhaHash : String
+  - perfil : Perfil
+  - criadoEm : Date
+  - atualizadoEm : Date
+  + autenticar(senha : String) : boolean
+  + {static} gerarHash(senha : String) : String
+}
+
+class Cliente {
+  - cpf : String {unique}
+  - rg : String
+  - endereco : String
+  - profissao : String
+  - rendimentos : Rendimento[0..3]
+  + rendaTotal() : double
+}
+
+class Agente {
+  - cnpj : String {unique}
+  - endereco : String
+  - tipo : TipoAgente
+  + ehBanco() : boolean
+}
+
+class Rendimento {
+  - entidadeEmpregadora : String
+  - valor : double
+}
+
+interface Proprietario <<interface>>
+
+class Automovel {
+  - id : ObjectId
+  - marca : String
+  - modelo : String
+  - ano : int
+  - placa : String {unique}
+  - matricula : String {unique}
+  - valorDiaria : double
+  - imagem : String
+  - cadastradoPor : Usuario
+}
+
+class PedidoAluguel {
+  - id : ObjectId
+  - dataCriacao : Date
+  - dataInicio : Date
+  - dataFim : Date
+  - status : StatusPedido
+  - historico : HistoricoStatus[*]
+  + editar(dados) : void
+  + cancelar() : void
+  + registrarAvaliacao(a : AvaliacaoFinanceira) : void
+  + executar() : void
+}
+
+class HistoricoStatus {
+  - status : StatusPedido
+  - data : Date
+  - observacao : String
+}
+
+class AvaliacaoFinanceira {
+  - id : ObjectId
+  - dataAnalise : Date
+  - parecer : Parecer
+  - observacao : String
+}
+
+class ContratoCredito {
+  - id : ObjectId
+  - valorFinanciado : double
+  - prazoMeses : int
+  - situacao : SituacaoCredito
+}
+
+enum Perfil <<enumeration>> {
+  CLIENTE
+  AGENTE
+}
+enum TipoAgente <<enumeration>> {
+  EMPRESA
+  BANCO
+}
+enum StatusPedido <<enumeration>> {
+  EM_ANALISE
+  APROVADO
+  REPROVADO
+  CANCELADO
+  CONTRATO_EM_EXECUCAO
+}
+enum Parecer <<enumeration>> {
+  APROVADO
+  REPROVADO
+}
+enum SituacaoCredito <<enumeration>> {
+  SOLICITADO
+  APROVADO
+  ATIVO
+  QUITADO
+  CANCELADO
+}
+
+Usuario <|-- Cliente
+Usuario <|-- Agente
+Cliente ..|> Proprietario
+Agente ..|> Proprietario
+
+Cliente "1" *-- "0..3" Rendimento : possui >
+Cliente "1" -- "*" PedidoAluguel : solicita >
+Automovel "*" -- "1" Proprietario : proprietário atual >
+PedidoAluguel "*" -- "1" Automovel : aluga >
+PedidoAluguel "*" -- "0..1" Agente : analisado por >
+PedidoAluguel "1" *-- "*" HistoricoStatus : registra >
+PedidoAluguel "1" -- "0..1" AvaliacaoFinanceira : recebe >
+AvaliacaoFinanceira "*" -- "1" Agente : realizada por >
+PedidoAluguel "1" -- "0..1" ContratoCredito : financiado por >
+ContratoCredito "*" -- "1" Agente : concedido por (tipo = BANCO) >
+
+note right of Cliente
+  RN06: no máximo 3 vínculos
+end note
+note right of Agente
+  RN04/RN05: só agentes avaliam
+end note
+note bottom of ContratoCredito
+  RN07: banco = Agente com tipo BANCO
+  (validado no model e no service)
+end note
+note bottom of Usuario
+  Mongoose: discriminador "perfil"
+  na coleção "usuarios"
+end note
+@enduml

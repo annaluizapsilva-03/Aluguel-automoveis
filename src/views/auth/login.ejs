@@ -1,0 +1,29 @@
+<%- include('../partials/topo', { largura: 'estreito' }) %>
+<section class="formulario">
+    <p class="marca">ALUGÔ</p>
+    <h1>Entrar</h1>
+    <p class="subtitulo">Acesse com o e-mail e a senha cadastrados.</p>
+
+    <% if (typeof erro !== 'undefined' && erro) { %>
+        <p class="alerta"><%= erro %></p>
+    <% } %>
+
+    <form action="/login" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+        <label>E-mail
+            <input type="email" name="email" required autofocus value="<%= email %>">
+        </label>
+        <br>
+        <label>Senha
+            <input type="password" name="senha" required>
+        </label>
+        <br>
+        <button class="botao" type="submit">Entrar</button>
+    </form>
+
+    <p class="ajuda" style="margin-top:18px">
+        Ainda não tem conta? <a href="/cadastro">Cadastre-se</a>.
+    </p>
+</section>
+<%- include('../partials/rodape') %>

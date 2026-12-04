@@ -1,0 +1,34 @@
+<%- include('../partials/topo', { largura: 'medio' }) %>
+<% const proprio = String(usuario._id) === String(agente._id); %>
+
+<div class="topo">
+    <div>
+        <p class="marca"><%= fmt.rotulo('tipoAgente', agente.tipo).toUpperCase() %></p>
+        <h1><%= agente.nome %></h1>
+        <p class="subtitulo"><%= agente.email %></p>
+    </div>
+
+    <% if (proprio) { %>
+        <div class="acoes">
+            <a class="botao" href="/agentes/<%= agente._id %>/editar">Editar dados</a>
+            <form action="/agentes/<%= agente._id %>/excluir" method="POST"
+                  onsubmit="return confirm('Excluir esta conta de agente? Esta ação não pode ser desfeita.')">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="link-perigo" type="submit">Excluir conta</button>
+            </form>
+        </div>
+    <% } %>
+</div>
+
+<section class="card">
+    <h2>Dados da instituição</h2>
+    <dl class="dados">
+        <dt>Tipo</dt><dd><%= fmt.rotulo('tipoAgente', agente.tipo) %></dd>
+        <dt>CNPJ</dt><dd><%= fmt.cnpj(agente.cnpj) %></dd>
+        <dt>Endereço</dt><dd><%= agente.endereco %></dd>
+        <dt>Cadastrado em</dt><dd><%= fmt.dataHora(agente.criadoEm) %></dd>
+    </dl>
+</section>
+
+<a class="voltar" href="/agentes">← Voltar para agentes</a>
+<%- include('../partials/rodape') %>

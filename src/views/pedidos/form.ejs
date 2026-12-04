@@ -1,0 +1,49 @@
+<%- include('../partials/topo', { largura: 'medio' }) %>
+<% const hoje = new Date().toISOString().slice(0, 10); %>
+<a class="voltar" href="<%= pedido._id ? '/pedidos/' + pedido._id : '/pedidos' %>">← Voltar</a>
+
+<section class="formulario">
+    <p class="marca">ALUGÔ</p>
+    <h1><%= titulo %></h1>
+
+    <% if (erro) { %>
+        <p class="alerta"><%= erro %></p>
+    <% } %>
+
+    <% if (automoveis.length === 0) { %>
+        <p class="aviso">Não há automóveis disponíveis para aluguel no momento.</p>
+    <% } %>
+
+    <form action="<%= acao %>" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+        <label>Automóvel
+            <select name="automovel" required>
+                <option value="">Selecione…</option>
+                <% automoveis.forEach(a => { %>
+                    <option value="<%= a._id %>" <%= String(pedido.automovel || '') === String(a._id) ? 'selected' : '' %>>
+                        <%= a.marca %> <%= a.modelo %> (<%= a.ano %>) — <%= a.placa %><%= a.valorDiaria > 0 ? ' — ' + fmt.moeda(a.valorDiaria) + '/dia' : '' %>
+                    </option>
+                <% }) %>
+            </select>
+        </label>
+        <br>
+
+        <div class="grade">
+            <label>Início do aluguel
+                <input type="date" name="dataInicio" required min="<%= hoje %>"
+                       value="<%= fmt.dataInput(pedido.dataInicio) || pedido.dataInicio || '' %>">
+            </label>
+
+            <label>Término do aluguel
+                <input type="date" name="dataFim" required min="<%= hoje %>"
+                       value="<%= fmt.dataInput(pedido.dataFim) || pedido.dataFim || '' %>">
+            </label>
+        </div>
+
+        <p class="ajuda">O pedido é enviado com o status “Em análise” até a avaliação financeira de um agente.</p>
+
+        <button class="botao" type="submit">Salvar pedido</button>
+    </form>
+</section>
+<%- include('../partials/rodape') %>

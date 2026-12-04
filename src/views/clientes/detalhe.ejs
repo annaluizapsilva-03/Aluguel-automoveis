@@ -1,0 +1,78 @@
+<%- include('../partials/topo', { largura: 'medio' }) %>
+<% const proprio = String(usuario._id) === String(cliente._id); %>
+
+<div class="topo">
+    <div>
+        <p class="marca">CLIENTE</p>
+        <h1><%= cliente.nome %></h1>
+        <p class="subtitulo"><%= cliente.email %></p>
+    </div>
+
+    <% if (proprio) { %>
+        <div class="acoes">
+            <a class="botao" href="/clientes/<%= cliente._id %>/editar">Editar meus dados</a>
+            <form action="/clientes/<%= cliente._id %>/excluir" method="POST"
+                  onsubmit="return confirm('Excluir sua conta? Esta ação não pode ser desfeita.')">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="link-perigo" type="submit">Excluir conta</button>
+            </form>
+        </div>
+    <% } %>
+</div>
+
+<section class="card">
+    <h2>Dados pessoais</h2>
+    <dl class="dados">
+        <dt>CPF</dt><dd><%= fmt.cpf(cliente.cpf) %></dd>
+        <dt>RG</dt><dd><%= cliente.rg %></dd>
+        <dt>Endereço</dt><dd><%= cliente.endereco %></dd>
+        <dt>Profissão</dt><dd><%= cliente.profissao %></dd>
+        <dt>Cadastrado em</dt><dd><%= fmt.dataHora(cliente.criadoEm) %></dd>
+    </dl>
+</section>
+
+<section class="card">
+    <h2>Vínculos e rendimentos</h2>
+    <% if (cliente.rendimentos.length === 0) { %>
+        <p class="ajuda">Nenhum vínculo informado.</p>
+    <% } else { %>
+        <table>
+            <thead><tr><th>Entidade empregadora</th><th>Rendimento</th></tr></thead>
+            <tbody>
+                <% cliente.rendimentos.forEach(r => { %>
+                    <tr><td><%= r.entidadeEmpregadora %></td><td><%= fmt.moeda(r.valor) %></td></tr>
+                <% }) %>
+                <tr><td><strong>Total</strong></td><td><strong><%= fmt.moeda(cliente.rendaTotal) %></strong></td></tr>
+            </tbody>
+        </table>
+    <% } %>
+</section>
+
+<% if (proprio) { %>
+    <section class="card">
+        <div class="topo" style="margin-bottom:0">
+            <h2 style="margin:0">Meus pedidos</h2>
+            <a class="botao pequeno" href="/pedidos/novo">Novo pedido</a>
+        </div>
+        <% if (pedidos.length === 0) { %>
+            <p class="ajuda" style="margin-top:12px">Você ainda não possui pedidos.</p>
+        <% } else { %>
+            <table>
+                <thead><tr><th>Automóvel</th><th>Período</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                    <% pedidos.forEach(p => { %>
+                        <tr>
+                            <td><%= p.automovel.marca %> <%= p.automovel.modelo %></td>
+                            <td><%= fmt.data(p.dataInicio) %> a <%= fmt.data(p.dataFim) %></td>
+                            <td><span class="<%= fmt.classeStatus(p.status) %>"><%= fmt.rotulo('statusPedido', p.status) %></span></td>
+                            <td><a href="/pedidos/<%= p._id %>">Abrir</a></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </section>
+<% } else { %>
+    <a class="voltar" href="/clientes">← Voltar para clientes</a>
+<% } %>
+<%- include('../partials/rodape') %>

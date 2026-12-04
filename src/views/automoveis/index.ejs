@@ -1,0 +1,61 @@
+<%- include('../partials/topo') %>
+<div class="topo">
+    <div>
+        <p class="marca">ALUGÔ</p>
+        <h1>Automóveis</h1>
+        <p class="subtitulo">Veículos cadastrados e disponíveis para pedidos de aluguel.</p>
+    </div>
+    <a class="botao" href="/automoveis/novo">Cadastrar automóvel</a>
+</div>
+
+<% if (automoveis.length === 0) { %>
+    <section class="vazio">
+        <h2>Nenhum automóvel cadastrado</h2>
+        <p>Cadastre o primeiro automóvel para começar.</p>
+    </section>
+<% } else { %>
+    <section class="produtos">
+        <% automoveis.forEach(a => {
+            const dono = a.proprietario;
+            const rotuloDono = dono
+                ? (dono.perfil === PERFIL.CLIENTE ? 'Cliente' : fmt.rotulo('tipoAgente', dono.tipo))
+                : '—';
+            const meu = podeGerenciar(a, usuario);
+            const proprioDono = dono && String(dono._id) === String(usuario._id);
+        %>
+            <article class="card-produto">
+                <% if (a.imagem) { %>
+                    <img src="<%= a.imagem %>" alt="<%= a.marca %> <%= a.modelo %>" loading="lazy">
+                <% } else { %>
+                    <div class="foto" aria-hidden="true">🚗</div>
+                <% } %>
+
+                <div class="conteudo-card">
+                    <h2><%= a.marca %> <%= a.modelo %></h2>
+                    <p>Ano <%= a.ano %> · Placa <%= a.placa %></p>
+                    <p>Matrícula: <%= a.matricula %></p>
+                    <p>Proprietário: <%= dono ? dono.nome : '—' %> (<%= rotuloDono %>)</p>
+                    <% if (a.valorDiaria > 0) { %>
+                        <p class="preco"><%= fmt.moeda(a.valorDiaria) %> / diária</p>
+                    <% } %>
+
+                    <div class="acoes">
+                        <% if (usuario.perfil === PERFIL.CLIENTE && !proprioDono) { %>
+                            <a class="botao pequeno" href="/pedidos/novo?automovel=<%= a._id %>">Alugar</a>
+                        <% } %>
+
+                        <% if (meu) { %>
+                            <a href="/automoveis/<%= a._id %>/editar">Editar</a>
+                            <form action="/automoveis/<%= a._id %>/excluir" method="POST"
+                                  onsubmit="return confirm('Deseja excluir este automóvel?')">
+                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                <button class="link-perigo" type="submit">Excluir</button>
+                            </form>
+                        <% } %>
+                    </div>
+                </div>
+            </article>
+        <% }) %>
+    </section>
+<% } %>
+<%- include('../partials/rodape') %>

@@ -1,0 +1,65 @@
+<%- include('../partials/topo') %>
+<div class="topo">
+    <div>
+        <p class="marca">ALUGÔ</p>
+        <h1><%= titulo %></h1>
+        <p class="subtitulo">
+            <%= modoAgente
+                ? 'Consulte os pedidos e registre a avaliação financeira.'
+                : 'Acompanhe o status atualizado de cada solicitação.' %>
+        </p>
+    </div>
+
+    <% if (!modoAgente) { %>
+        <a class="botao" href="/pedidos/novo">Novo pedido</a>
+    <% } %>
+</div>
+
+<% if (modoAgente) { %>
+    <nav class="filtros">
+        <a class="<%= caminho === '/pedidos/pendentes' ? 'ativo' : '' %>" href="/pedidos/pendentes">Pendentes</a>
+        <a class="<%= caminho === '/pedidos' && !filtro ? 'ativo' : '' %>" href="/pedidos">Todos</a>
+        <% Object.keys(STATUS).forEach(chave => { %>
+            <a class="<%= caminho === '/pedidos' && filtro === chave ? 'ativo' : '' %>"
+               href="/pedidos?status=<%= chave %>"><%= fmt.rotulo('statusPedido', chave) %></a>
+        <% }) %>
+    </nav>
+<% } %>
+
+<% if (pedidos.length === 0) { %>
+    <section class="vazio">
+        <h2>Nenhum pedido encontrado</h2>
+        <% if (!modoAgente) { %>
+            <p>Escolha um automóvel e crie o seu primeiro pedido.</p>
+            <a class="botao" href="/automoveis">Ver automóveis</a>
+        <% } %>
+    </section>
+<% } else { %>
+    <div class="tabela-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <% if (modoAgente) { %><th>Cliente</th><% } %>
+                    <th>Automóvel</th>
+                    <th>Período</th>
+                    <th>Criado em</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <% pedidos.forEach(p => { %>
+                    <tr>
+                        <% if (modoAgente) { %><td><%= p.cliente.nome %></td><% } %>
+                        <td><%= p.automovel.marca %> <%= p.automovel.modelo %> <span class="ajuda">(<%= p.automovel.placa %>)</span></td>
+                        <td><%= fmt.data(p.dataInicio) %> a <%= fmt.data(p.dataFim) %></td>
+                        <td><%= fmt.data(p.dataCriacao) %></td>
+                        <td><span class="<%= fmt.classeStatus(p.status) %>"><%= fmt.rotulo('statusPedido', p.status) %></span></td>
+                        <td><a href="/pedidos/<%= p._id %>"><%= modoAgente && p.status === STATUS.EM_ANALISE ? 'Avaliar' : 'Abrir' %></a></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+<% } %>
+<%- include('../partials/rodape') %>

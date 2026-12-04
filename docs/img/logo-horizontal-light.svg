@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="96" viewBox="0 0 420 96" role="img" aria-label="Alugô">
+  <rect x="4" y="12" width="72" height="72" rx="18" fill="#176B57"/>
+  <path d="M18 56l6-14a6 6 0 0 1 5.5-3.6h21A6 6 0 0 1 56 42l6 14v10h-6v-4H24v4h-6V56zm10-12l-4 10h32l-4-10H28z" fill="#fff"/>
+  <circle cx="27" cy="58" r="3.4" fill="#176B57"/>
+  <circle cx="53" cy="58" r="3.4" fill="#176B57"/>
+  <text x="92" y="58" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" fill="#176B57" letter-spacing="3">ALUGÔ</text>
+  <text x="94" y="80" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#667085">Aluguel de automóveis</text>
+</svg>

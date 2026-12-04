@@ -1,0 +1,84 @@
+<%- include('../partials/topo', { largura: 'medio' }) %>
+<% const edicao = modo === 'edicao'; %>
+
+<a class="voltar" href="<%= edicao ? '/clientes/' + cliente._id : '/cadastro' %>">← Voltar</a>
+
+<section class="formulario">
+    <p class="marca">ALUGÔ</p>
+    <h1><%= titulo %></h1>
+
+    <% if (erro) { %>
+        <p class="alerta"><%= erro %></p>
+    <% } %>
+
+    <form action="<%= acao %>" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+        <h2 style="margin-top:8px">Dados pessoais</h2>
+        <div class="grade">
+            <label>Nome completo
+                <input name="nome" required value="<%= cliente.nome || '' %>">
+            </label>
+
+            <label>E-mail (usado para entrar)
+                <input type="email" name="email" required value="<%= cliente.email || '' %>">
+            </label>
+
+            <label>CPF
+                <input name="cpf" required maxlength="14" inputmode="numeric"
+                       placeholder="000.000.000-00" value="<%= cliente.cpf ? fmt.cpf(cliente.cpf) : '' %>">
+            </label>
+
+            <label>RG
+                <input name="rg" required value="<%= cliente.rg || '' %>">
+            </label>
+
+            <label>Profissão
+                <input name="profissao" required value="<%= cliente.profissao || '' %>">
+            </label>
+
+            <label>Endereço
+                <input name="endereco" required value="<%= cliente.endereco || '' %>">
+            </label>
+        </div>
+
+        <h2>Vínculos e rendimentos</h2>
+        <p class="ajuda">Informe até três entidades empregadoras e o rendimento associado a cada uma.</p>
+
+        <%
+            const lista = Array.isArray(cliente.rendimentos)
+                ? cliente.rendimentos
+                : Object.values(cliente.rendimentos || {});
+        %>
+        <% for (let i = 0; i < 3; i++) {
+            const r = lista[i] || {}; %>
+            <div class="grade vinculo">
+                <label>Entidade empregadora <%= i + 1 %>
+                    <input name="rendimentos[<%= i %>][entidadeEmpregadora]"
+                           value="<%= r.entidadeEmpregadora || '' %>">
+                </label>
+                <label>Rendimento (R$)
+                    <input type="number" min="0" step="0.01"
+                           name="rendimentos[<%= i %>][valor]"
+                           value="<%= r.valor === undefined || r.valor === null ? '' : r.valor %>">
+                </label>
+            </div>
+        <% } %>
+
+        <h2><%= edicao ? 'Alterar senha' : 'Senha de acesso' %></h2>
+        <% if (edicao) { %>
+            <p class="ajuda">Deixe em branco para manter a senha atual.</p>
+        <% } %>
+        <div class="grade">
+            <label>Senha (mínimo 8 caracteres)
+                <input type="password" name="senha" minlength="8" autocomplete="new-password" <%= edicao ? '' : 'required' %>>
+            </label>
+            <label>Confirmar senha
+                <input type="password" name="confirmacaoSenha" minlength="8" autocomplete="new-password" <%= edicao ? '' : 'required' %>>
+            </label>
+        </div>
+
+        <button class="botao" type="submit"><%= edicao ? 'Salvar alterações' : 'Cadastrar' %></button>
+    </form>
+</section>
+<%- include('../partials/rodape') %>

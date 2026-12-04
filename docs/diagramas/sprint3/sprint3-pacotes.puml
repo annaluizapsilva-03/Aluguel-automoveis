@@ -1,0 +1,47 @@
+@startuml sprint3-pacotes
+title Diagrama de Pacotes - Sprint 3 (visão lógica final)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam package {
+  BackgroundColor #EAF6F1
+  BorderColor #176B57
+}
+left to right direction
+
+package "Aplicação (src)" {
+  package "View" as View {
+    package "views" as views
+    package "public" as pub
+  }
+  package "Controller" as Controller {
+    package "routes" as routes
+    package "middlewares" as middlewares
+    package "controllers" as controllers
+  }
+  package "Model" as Model {
+    package "services" as services
+    package "models" as models
+    package "utils" as utils
+  }
+  package "Infraestrutura" as Infra {
+    package "config" as config
+  }
+  package "seed" as seed
+}
+package "tests" as tests
+database "MongoDB" as mongo
+
+routes --> middlewares
+routes --> controllers
+controllers --> services
+controllers --> views : render
+views ..> pub : css
+services --> models
+services --> utils
+models --> utils
+middlewares --> models : carrega usuário
+models --> config
+config --> mongo
+seed --> services
+tests --> routes
+@enduml

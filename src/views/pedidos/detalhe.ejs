@@ -1,0 +1,170 @@
+<%- include('../partials/topo', { largura: 'medio' }) %>
+<%
+    const ehCliente = usuario.perfil === PERFIL.CLIENTE;
+    const ehAgente = usuario.perfil === PERFIL.AGENTE;
+    const ehBanco = ehAgente && usuario.tipo === TIPO_AGENTE.BANCO;
+    const a = pedido.automovel;
+    const c = pedido.cliente;
+    const diarias = regras.quantidadeDiarias(pedido.dataInicio, pedido.dataFim);
+    const estimado = (a.valorDiaria || 0) * diarias;
+    const codigo = String(pedido._id).slice(-6).toUpperCase();
+%>
+
+<a class="voltar" href="<%= ehAgente ? '/pedidos/pendentes' : '/pedidos' %>">← Voltar para pedidos</a>
+
+<div class="topo">
+    <div>
+        <p class="marca">PEDIDO #<%= codigo %></p>
+        <h1><%= a.marca %> <%= a.modelo %></h1>
+        <p class="subtitulo">
+            <span class="<%= fmt.classeStatus(pedido.status) %>"><%= fmt.rotulo('statusPedido', pedido.status) %></span>
+        </p>
+    </div>
+
+    <% if (ehCliente) { %>
+        <div class="acoes">
+            <% if (regras.podeEditar(pedido.status)) { %>
+                <a class="botao secundario" href="/pedidos/<%= pedido._id %>/editar">Alterar</a>
+            <% } %>
+            <% if (regras.podeCancelar(pedido.status)) { %>
+                <form action="/pedidos/<%= pedido._id %>/cancelar" method="POST"
+                      onsubmit="return confirm('Tem certeza de que deseja cancelar este pedido? Esta ação não pode ser desfeita.')">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button class="botao perigo" type="submit">Cancelar pedido</button>
+                </form>
+            <% } %>
+        </div>
+    <% } %>
+</div>
+
+<section class="card">
+    <h2>Dados do pedido</h2>
+    <dl class="dados">
+        <dt>Cliente</dt>
+        <dd>
+            <% if (ehAgente) { %><a href="/clientes/<%= c._id %>"><%= c.nome %></a><% } else { %><%= c.nome %><% } %>
+        </dd>
+        <dt>Automóvel</dt>
+        <dd><%= a.marca %> <%= a.modelo %> (<%= a.ano %>) · Placa <%= a.placa %></dd>
+        <dt>Proprietário</dt>
+        <dd><%= a.proprietario ? a.proprietario.nome : '—' %></dd>
+        <dt>Período</dt>
+        <dd><%= fmt.data(pedido.dataInicio) %> a <%= fmt.data(pedido.dataFim) %> (<%= diarias %> <%= diarias === 1 ? 'diária' : 'diárias' %>)</dd>
+        <% if (estimado > 0) { %>
+            <dt>Valor estimado</dt><dd><%= fmt.moeda(estimado) %></dd>
+        <% } %>
+        <dt>Criado em</dt><dd><%= fmt.dataHora(pedido.dataCriacao) %></dd>
+        <dt>Agente responsável</dt>
+        <dd><%= pedido.agente ? pedido.agente.nome + ' (' + fmt.rotulo('tipoAgente', pedido.agente.tipo) + ')' : 'Ainda não avaliado' %></dd>
+    </dl>
+</section>
+
+<% if (ehAgente) { %>
+    <section class="card">
+        <h2>Análise financeira do cliente</h2>
+        <dl class="dados">
+            <dt>CPF</dt><dd><%= fmt.cpf(c.cpf) %></dd>
+            <dt>Profissão</dt><dd><%= c.profissao %></dd>
+            <dt>Renda total</dt><dd><strong><%= fmt.moeda(c.rendaTotal) %></strong></dd>
+        </dl>
+        <% if (c.rendimentos.length > 0) { %>
+            <table style="margin-top:12px">
+                <thead><tr><th>Entidade empregadora</th><th>Rendimento</th></tr></thead>
+                <tbody>
+                    <% c.rendimentos.forEach(r => { %>
+                        <tr><td><%= r.entidadeEmpregadora %></td><td><%= fmt.moeda(r.valor) %></td></tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } else { %>
+            <p class="ajuda" style="margin-top:8px">O cliente não informou vínculos de rendimento.</p>
+        <% } %>
+    </section>
+<% } %>
+
+<% if (avaliacao) { %>
+    <section class="card">
+        <h2>Avaliação financeira</h2>
+        <dl class="dados">
+            <dt>Parecer</dt>
+            <dd><span class="<%= fmt.classeStatus(avaliacao.parecer) %>"><%= fmt.rotulo('parecer', avaliacao.parecer) %></span></dd>
+            <dt>Agente</dt>
+            <dd><%= avaliacao.agente ? avaliacao.agente.nome : '—' %></dd>
+            <dt>Data da análise</dt><dd><%= fmt.dataHora(avaliacao.dataAnalise) %></dd>
+            <dt>Justificativa</dt><dd><%= avaliacao.observacao %></dd>
+        </dl>
+    </section>
+<% } %>
+
+<% if (ehAgente && regras.podeAvaliar(pedido.status)) { %>
+    <section class="formulario">
+        <h2 style="margin-top:0">Registrar avaliação financeira</h2>
+        <form action="/pedidos/<%= pedido._id %>/avaliar" method="POST">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+            <label>Parecer
+                <select name="parecer" required>
+                    <option value="">Selecione…</option>
+                    <option value="APROVADO">Aprovado</option>
+                    <option value="REPROVADO">Reprovado</option>
+                </select>
+            </label>
+            <br>
+            <label>Observação / justificativa
+                <textarea name="observacao" required minlength="3"></textarea>
+            </label>
+            <br>
+            <button class="botao" type="submit">Registrar avaliação</button>
+        </form>
+    </section>
+<% } %>
+
+<% if (ehAgente && regras.podeExecutar(pedido.status)) { %>
+    <section class="card">
+        <h2>Execução do contrato</h2>
+        <p>O pedido está aprovado. Confirme a execução para iniciar o aluguel.</p>
+        <form action="/pedidos/<%= pedido._id %>/executar" method="POST"
+              onsubmit="return confirm('Confirmar a execução do contrato?')">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button class="botao" type="submit">Confirmar execução do contrato</button>
+        </form>
+    </section>
+<% } %>
+
+<% if (contrato || (ehBanco && regras.aceitaContrato(pedido.status))) { %>
+    <section class="card">
+        <h2>Contrato de crédito</h2>
+        <% if (contrato) { %>
+            <dl class="dados">
+                <dt>Banco</dt><dd><%= contrato.banco.nome %></dd>
+                <dt>Valor financiado</dt><dd><%= fmt.moeda(contrato.valorFinanciado) %></dd>
+                <dt>Prazo</dt><dd><%= contrato.prazoMeses %> meses</dd>
+                <dt>Situação</dt>
+                <dd><span class="<%= fmt.classeStatus(contrato.situacao) %>"><%= fmt.rotulo('situacaoCredito', contrato.situacao) %></span></dd>
+            </dl>
+            <% if (ehCliente || (ehBanco && String(contrato.banco._id) === String(usuario._id))) { %>
+                <p style="margin-top:12px"><a href="/contratos/<%= contrato._id %>">Ver contrato</a></p>
+            <% } %>
+        <% } else { %>
+            <p>Este pedido ainda não possui contrato de crédito (opcional).</p>
+            <a class="botao" href="/pedidos/<%= pedido._id %>/contrato/novo">Registrar contrato de crédito</a>
+        <% } %>
+    </section>
+<% } %>
+
+<section class="card">
+    <h2>Histórico do pedido</h2>
+    <table>
+        <thead><tr><th>Data</th><th>Status</th><th>Observação</th></tr></thead>
+        <tbody>
+            <% pedido.historico.slice().reverse().forEach(h => { %>
+                <tr>
+                    <td><%= fmt.dataHora(h.data) %></td>
+                    <td><span class="<%= fmt.classeStatus(h.status) %>"><%= fmt.rotulo('statusPedido', h.status) %></span></td>
+                    <td><%= h.observacao || '—' %></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</section>
+<%- include('../partials/rodape') %>

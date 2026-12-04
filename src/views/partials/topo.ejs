@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titulo %> | Alugô</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<%
+    const ehCliente = usuario && usuario.perfil === PERFIL.CLIENTE;
+    const ehAgente = usuario && usuario.perfil === PERFIL.AGENTE;
+    const ehBanco = ehAgente && usuario.tipo === TIPO_AGENTE.BANCO;
+    const ativo = prefixo => (caminho === prefixo || caminho.startsWith(prefixo + '/')) ? 'ativo' : '';
+%>
+<header class="nav">
+    <div class="nav-interno">
+        <a class="marca" href="/">ALUGÔ</a>
+
+        <% if (usuario) { %>
+            <nav class="nav-links">
+                <a class="<%= caminho === '/' ? 'ativo' : '' %>" href="/">Painel</a>
+                <a class="<%= ativo('/automoveis') %>" href="/automoveis">Automóveis</a>
+
+                <% if (ehCliente) { %>
+                    <a class="<%= ativo('/pedidos') %>" href="/pedidos">Meus pedidos</a>
+                <% } %>
+
+                <% if (ehAgente) { %>
+                    <a class="<%= caminho === '/pedidos/pendentes' ? 'ativo' : '' %>" href="/pedidos/pendentes">Pendentes</a>
+                    <a class="<%= caminho === '/pedidos' ? 'ativo' : '' %>" href="/pedidos">Pedidos</a>
+                    <a class="<%= ativo('/clientes') %>" href="/clientes">Clientes</a>
+                    <a class="<%= ativo('/agentes') %>" href="/agentes">Agentes</a>
+                <% } %>
+
+                <% if (ehCliente || ehBanco) { %>
+                    <a class="<%= ativo('/contratos') %>" href="/contratos">Contratos</a>
+                <% } %>
+            </nav>
+
+            <div class="nav-usuario">
+                <a href="<%= ehCliente ? '/clientes/' : '/agentes/' %><%= usuario._id %>">
+                    <%= usuario.nome %>
+                    <span class="perfil">
+                        <%= fmt.rotulo('perfil', usuario.perfil) %><%= ehAgente ? ' · ' + fmt.rotulo('tipoAgente', usuario.tipo) : '' %>
+                    </span>
+                </a>
+                <form action="/logout" method="POST">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button class="botao secundario pequeno" type="submit">Sair</button>
+                </form>
+            </div>
+        <% } else { %>
+            <nav class="nav-links"></nav>
+            <div class="nav-usuario">
+                <a href="/login">Entrar</a>
+                <a class="botao pequeno" href="/cadastro">Criar conta</a>
+            </div>
+        <% } %>
+    </div>
+</header>
+
+<main class="container <%= typeof largura !== 'undefined' ? largura : '' %>">
+<% flash.forEach(msg => { %>
+    <p class="<%= msg.tipo === 'erro' ? 'alerta' : 'sucesso' %>"><%= msg.mensagem %></p>
+<% }) %>

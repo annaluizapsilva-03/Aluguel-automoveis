@@ -1,0 +1,38 @@
+<%- include('../partials/topo', { largura: 'medio' }) %>
+<% const ehBanco = usuario.perfil === PERFIL.AGENTE; %>
+<a class="voltar" href="/contratos">← Voltar para contratos</a>
+
+<div class="topo">
+    <div>
+        <p class="marca">CONTRATO DE CRÉDITO</p>
+        <h1><%= fmt.moeda(contrato.valorFinanciado) %></h1>
+        <p class="subtitulo">
+            <span class="<%= fmt.classeStatus(contrato.situacao) %>"><%= fmt.rotulo('situacaoCredito', contrato.situacao) %></span>
+        </p>
+    </div>
+
+    <% if (ehBanco) { %>
+        <div class="acoes">
+            <a class="botao" href="/contratos/<%= contrato._id %>/editar">Alterar</a>
+            <form action="/contratos/<%= contrato._id %>/excluir" method="POST"
+                  onsubmit="return confirm('Excluir este contrato de crédito?')">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="link-perigo" type="submit">Excluir</button>
+            </form>
+        </div>
+    <% } %>
+</div>
+
+<section class="card">
+    <dl class="dados">
+        <dt>Banco responsável</dt><dd><%= contrato.banco.nome %></dd>
+        <dt>Valor financiado</dt><dd><%= fmt.moeda(contrato.valorFinanciado) %></dd>
+        <dt>Prazo</dt><dd><%= contrato.prazoMeses %> meses</dd>
+        <dt>Situação</dt><dd><%= fmt.rotulo('situacaoCredito', contrato.situacao) %></dd>
+        <dt>Cliente</dt><dd><%= contrato.pedido.cliente.nome %></dd>
+        <dt>Automóvel</dt><dd><%= contrato.pedido.automovel.marca %> <%= contrato.pedido.automovel.modelo %> · <%= contrato.pedido.automovel.placa %></dd>
+        <dt>Pedido</dt><dd><a href="/pedidos/<%= contrato.pedido._id %>">Abrir pedido (<%= fmt.rotulo('statusPedido', contrato.pedido.status) %>)</a></dd>
+        <dt>Registrado em</dt><dd><%= fmt.dataHora(contrato.criadoEm) %></dd>
+    </dl>
+</section>
+<%- include('../partials/rodape') %>

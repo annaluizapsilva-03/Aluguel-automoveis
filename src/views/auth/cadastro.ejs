@@ -1,0 +1,22 @@
+<%- include('../partials/topo', { largura: 'medio' }) %>
+<div class="topo">
+    <div>
+        <p class="marca">ALUGÔ</p>
+        <h1>Criar conta</h1>
+        <p class="subtitulo">Escolha o seu perfil de acesso.</p>
+    </div>
+</div>
+
+<div class="opcoes">
+    <a class="opcao" href="/cadastro/cliente">
+        <h2 style="margin-top:0">Sou cliente</h2>
+        <p>Quero alugar automóveis, acompanhar meus pedidos e informar meus rendimentos.</p>
+    </a>
+    <a class="opcao" href="/cadastro/agente">
+        <h2 style="margin-top:0">Sou agente</h2>
+        <p>Represento uma empresa ou um banco e analiso financeiramente os pedidos.</p>
+    </a>
+</div>
+
+<p class="ajuda" style="margin-top:18px">Já tem conta? <a href="/login">Entrar</a>.</p>
+<%- include('../partials/rodape') %>

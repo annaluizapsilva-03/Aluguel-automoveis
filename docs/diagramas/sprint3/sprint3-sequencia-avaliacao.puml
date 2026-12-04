@@ -1,0 +1,27 @@
+@startuml sprint3-sequencia-avaliacao
+title Sequência: avaliação financeira de um pedido
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+
+actor Agente
+participant "Rotas +\nMiddlewares" as R
+participant "pedidoController" as C
+participant "pedidoService" as S
+database MongoDB as DB
+
+Agente -> R : POST /pedidos/:id/avaliar\n(parecer, observação, _csrf)
+R -> R : valida CSRF, sessão e perfil AGENTE (RN04)
+R -> C : avaliar()
+C -> S : avaliar(id, agente, dados)
+S -> DB : busca pedido
+S -> S : regras: status = EM_ANALISE?\n(RN03: cancelado não é avaliado)
+alt parecer APROVADO
+  S -> DB : há outro pedido aprovado no mesmo período?
+end
+S -> S : valida AvaliacaoFinanceira\n(agente, data, parecer, justificativa - RN05)
+S -> DB : findOneAndUpdate(status = EM_ANALISE)\n→ novo status + agente + histórico
+S -> DB : salva AvaliacaoFinanceira
+S --> C : pedido atualizado
+C --> Agente : redireciona para o pedido\n(mensagem de sucesso)
+@enduml
