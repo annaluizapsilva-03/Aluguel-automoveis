@@ -15,7 +15,7 @@ const POPULAR_PEDIDO = [
     { path: 'agente', select: 'nome tipo cnpj' }
 ];
 
-// Status que ocupam o automóvel no período.
+
 const STATUS_QUE_RESERVAM = [S.APROVADO, S.CONTRATO_EM_EXECUCAO];
 
 function validarPeriodo(dados) {
@@ -37,7 +37,7 @@ function validarPeriodo(dados) {
     return { dataInicio: inicio, dataFim: fim };
 }
 
-// O automóvel não pode ter outro pedido aprovado/em execução no mesmo período.
+
 async function verificarDisponibilidade(automovelId, periodo, ignorarPedidoId = null) {
     const filtro = {
         automovel: automovelId,
@@ -71,7 +71,7 @@ async function carregarAutomovelAlugavel(automovelId, clienteId) {
     return automovel;
 }
 
-// HU07: o pedido nasce "Em análise", vinculado ao cliente e ao automóvel.
+
 async function criar(clienteId, dados) {
     const automovel = await carregarAutomovelAlugavel(dados.automovel, clienteId);
     const periodo = validarPeriodo(dados);
@@ -97,7 +97,7 @@ async function listarDoCliente(clienteId) {
         .sort({ dataCriacao: -1 });
 }
 
-// HU11: pedidos aguardando avaliação (mais antigos primeiro).
+
 async function listarPendentes() {
     return PedidoAluguel.find({ status: S.EM_ANALISE })
         .populate(POPULAR_PEDIDO)
@@ -120,7 +120,7 @@ async function buscarPorId(id) {
     return PedidoAluguel.findById(id).populate(POPULAR_PEDIDO);
 }
 
-// RN02/HU08: o cliente só enxerga os próprios pedidos; agentes veem todos.
+
 async function obterParaUsuario(id, usuario) {
     const pedido = await buscarPorId(id);
 
@@ -165,7 +165,7 @@ async function obterDoCliente(id, clienteId) {
     return pedido;
 }
 
-// HU09: alteração permitida somente enquanto o pedido está "Em análise".
+
 async function atualizar(id, clienteId, dados) {
     const pedido = await obterDoCliente(id, clienteId);
 
@@ -195,7 +195,7 @@ async function atualizar(id, clienteId, dados) {
     return atualizado;
 }
 
-// HU10/RN03: cancelamento pelo próprio cliente; pedido cancelado é terminal.
+
 async function cancelar(id, clienteId) {
     const pedido = await obterDoCliente(id, clienteId);
 
@@ -230,7 +230,7 @@ async function cancelar(id, clienteId) {
         throw new ErroNegocio('Este pedido não pode mais ser cancelado.');
     }
 
-    // Crédito vinculado a um pedido cancelado também é cancelado.
+    
     await ContratoCredito.updateOne(
         { pedido: cancelado._id },
         { $set: { situacao: SITUACAO_CREDITO.CANCELADO } }
@@ -240,13 +240,13 @@ async function cancelar(id, clienteId) {
 }
 
 function exigirAgente(agente) {
-    // RN04: apenas agentes realizam avaliações financeiras e execuções.
+    
     if (!agente || agente.perfil !== PERFIL.AGENTE) {
         throw new ErroNegocio('Apenas agentes podem realizar esta operação.', 403);
     }
 }
 
-// HU12/RN04/RN05: registra a avaliação, o agente responsável e atualiza o status.
+
 async function avaliar(id, agente, dados) {
     exigirAgente(agente);
 
@@ -257,7 +257,7 @@ async function avaliar(id, agente, dados) {
     }
 
     if (!regras.podeAvaliar(pedido.status)) {
-        // Cobre, entre outros, o caso de pedido cancelado (RN03).
+        
         throw new ErroNegocio('Somente pedidos em análise podem ser avaliados.');
     }
 
@@ -285,7 +285,7 @@ async function avaliar(id, agente, dados) {
 
     const novoStatus = parecer === PARECER.APROVADO ? S.APROVADO : S.REPROVADO;
 
-    // Atualização atômica: só avança se o pedido ainda estiver em análise.
+    
     const atualizado = await PedidoAluguel.findOneAndUpdate(
         { _id: pedido._id, status: S.EM_ANALISE },
         {
@@ -308,7 +308,7 @@ async function avaliar(id, agente, dados) {
     try {
         await avaliacao.save();
     } catch (erro) {
-        // Desfaz a mudança de status para manter o dado consistente.
+        
         await PedidoAluguel.updateOne(
             { _id: pedido._id },
             {
@@ -322,7 +322,7 @@ async function avaliar(id, agente, dados) {
     return atualizado;
 }
 
-// HU13/RN03: somente pedidos aprovados entram em execução.
+
 async function executar(id, agente) {
     exigirAgente(agente);
 

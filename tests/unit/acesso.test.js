@@ -2,7 +2,6 @@ const request = require('supertest');
 
 const criarApp = require('../../src/app');
 
-// Estes testes não precisam de banco: nenhuma rota consultada abre sessão com usuário.
 describe('controle de acesso (RN01) e proteções básicas', () => {
     const app = criarApp();
 

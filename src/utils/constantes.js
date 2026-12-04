@@ -1,4 +1,4 @@
-// Enumerações do domínio (espelham as enumerações do diagrama de classes).
+
 
 const PERFIL = Object.freeze({
     CLIENTE: 'CLIENTE',

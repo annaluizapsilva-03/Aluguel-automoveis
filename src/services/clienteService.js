@@ -14,8 +14,6 @@ function validarSenha(senha, confirmacao) {
     }
 }
 
-// Converte o que veio do formulário (rendimentos[0][entidadeEmpregadora]...)
-// em uma lista limpa de rendimentos. Linhas totalmente vazias são ignoradas.
 function prepararRendimentos(entrada) {
     let linhas = [];
 
@@ -48,7 +46,7 @@ function prepararRendimentos(entrada) {
         rendimentos.push({ entidadeEmpregadora: entidade, valor });
     }
 
-    // RN06: no máximo três vínculos.
+    
     if (rendimentos.length > MAX_VINCULOS) {
         throw new ErroNegocio(`O cliente pode ter no máximo ${MAX_VINCULOS} vínculos de rendimento.`);
     }
@@ -76,7 +74,7 @@ async function buscarPorId(id) {
     return Cliente.findById(id);
 }
 
-// Cadastro de cliente (RN01: o acesso ao sistema exige cadastro prévio).
+
 async function criar(dados) {
     validarSenha(dados.senha, dados.confirmacaoSenha);
 
@@ -97,7 +95,7 @@ async function atualizar(id, dados) {
 
     Object.assign(cliente, dadosCadastrais(dados));
 
-    // A senha só é alterada quando um novo valor é informado.
+    
     if (texto(dados.senha) !== '') {
         validarSenha(dados.senha, dados.confirmacaoSenha);
         cliente.senhaHash = await Cliente.gerarHash(dados.senha);

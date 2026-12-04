@@ -17,7 +17,7 @@ const POPULAR = [
     }
 ];
 
-// RN07: somente agentes do tipo Banco concedem crédito.
+
 function exigirBanco(agente) {
     if (!agente || agente.perfil !== PERFIL.AGENTE || agente.tipo !== TIPO_AGENTE.BANCO) {
         throw new ErroNegocio(
@@ -106,7 +106,7 @@ async function listarParaUsuario(usuario) {
         .sort({ criadoEm: -1 });
 }
 
-// Cliente vê contratos dos próprios pedidos; banco vê os que concedeu.
+
 function podeVisualizar(contrato, usuario) {
     if (usuario.perfil === PERFIL.AGENTE) {
         return String(contrato.banco._id || contrato.banco) === String(usuario._id);

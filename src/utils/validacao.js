@@ -1,4 +1,3 @@
-// Validações e normalizações reutilizadas por models e services.
 
 function somenteDigitos(valor) {
     return String(valor ?? '').replace(/\D/g, '');
@@ -64,7 +63,7 @@ function normalizarEmail(valor) {
 }
 
 function placaValida(valor) {
-    // Padrão antigo (ABC1234) e Mercosul (ABC1D23).
+   
     return /^[A-Z]{3}\d[A-Z0-9]\d{2}$/.test(normalizarPlaca(valor));
 }
 
@@ -72,8 +71,6 @@ function normalizarPlaca(valor) {
     return String(valor ?? '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
 }
 
-// Converte "yyyy-mm-dd" (campo date do HTML) para Date em UTC ao meio-dia,
-// evitando que o fuso horário desloque o dia exibido.
 function parseData(valor) {
     const s = texto(valor);
 

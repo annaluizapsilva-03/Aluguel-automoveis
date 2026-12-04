@@ -15,9 +15,7 @@ function podeGerenciar(automovel, usuario) {
     return Boolean(usuario) && eDono(automovel, usuario);
 }
 
-// Quem pode ser proprietário:
-//  - cliente: apenas ele mesmo;
-//  - agente (empresa ou banco): a própria instituição ou um cliente cadastrado.
+
 async function resolverProprietario(proprietarioId, usuario) {
     if (usuario.perfil === PERFIL.CLIENTE) {
         return usuario._id;
@@ -69,7 +67,7 @@ async function listar() {
         .sort({ marca: 1, modelo: 1 });
 }
 
-// Automóveis que o cliente pode alugar (não pode alugar o próprio carro).
+
 async function listarDisponiveisPara(clienteId) {
     return Automovel.find({ proprietario: { $ne: clienteId } })
         .populate('proprietario', 'nome perfil tipo')
@@ -136,7 +134,7 @@ async function excluir(id, usuario) {
     return automovel;
 }
 
-// Opções de proprietário exibidas no formulário.
+
 async function opcoesProprietario(usuario) {
     if (usuario.perfil === PERFIL.CLIENTE) {
         return [{ _id: usuario._id, nome: usuario.nome, rotulo: 'Cliente (você)' }];

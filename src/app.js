@@ -21,8 +21,6 @@ function segredoDeSessao() {
     return 'segredo-de-desenvolvimento-alugo';
 }
 
-// Fábrica da aplicação Express. Recebe o store de sessões (MongoStore em
-// execução normal; MemoryStore nos testes).
 function criarApp({ store } = {}) {
     const app = express();
 
@@ -47,7 +45,6 @@ function criarApp({ store } = {}) {
     app.use(express.json());
     app.use(express.static(path.join(__dirname, 'public')));
 
-    // Evita criar sessão/consumir mensagens flash por causa do favicon.
     app.get('/favicon.ico', (req, res) => res.status(204).end());
 
     app.use(session({

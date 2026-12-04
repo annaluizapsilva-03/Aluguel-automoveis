@@ -1,8 +1,7 @@
 const { Usuario } = require('../models');
 const { normalizarEmail } = require('../utils/validacao');
 
-// Retorna o usuário autenticado ou null. A mensagem de falha é sempre genérica
-// (não revela se o e-mail existe).
+
 async function autenticar(email, senha) {
     const emailNormalizado = normalizarEmail(email);
 

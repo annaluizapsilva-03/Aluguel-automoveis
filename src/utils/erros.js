@@ -1,4 +1,4 @@
-// Erro de regra de negócio/validação com mensagem amigável ao usuário.
+
 class ErroNegocio extends Error {
     constructor(mensagem, status = 400) {
         super(mensagem);
@@ -7,7 +7,7 @@ class ErroNegocio extends Error {
     }
 }
 
-// Converte erros do Mongoose/MongoDB em mensagens legíveis.
+
 function mensagemDoErro(erro) {
     if (!erro) {
         return 'Não foi possível concluir a operação.';
@@ -41,7 +41,7 @@ function mensagemDoErro(erro) {
     return 'Não foi possível concluir a operação.';
 }
 
-// Erros que devem ser mostrados ao usuário no próprio formulário (e não como 500).
+
 function ehErroDeFormulario(erro) {
     return Boolean(erro) && (
         erro.name === 'ErroNegocio'

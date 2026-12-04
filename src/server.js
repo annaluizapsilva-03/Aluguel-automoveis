@@ -9,7 +9,7 @@ const criarApp = require('./app');
 async function iniciar() {
     await conectarBanco();
 
-    // Sessões persistidas no MongoDB (coleção "sessions").
+    
     const store = MongoStore.create({
         client: mongoose.connection.getClient(),
         collectionName: 'sessions',
