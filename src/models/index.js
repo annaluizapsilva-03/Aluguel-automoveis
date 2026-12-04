@@ -1,4 +1,3 @@
-// Carrega todos os models (e discriminators) em ordem segura.
 const Usuario = require('./Usuario');
 const Cliente = require('./Cliente');
 const Agente = require('./Agente');

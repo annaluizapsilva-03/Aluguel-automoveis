@@ -11,10 +11,10 @@ const router = express.Router();
 router.param('id', validarId);
 router.use(exigirLogin);
 
-// Agentes consultam a lista de clientes para a análise financeira.
+
 router.get('/', exigirPerfil(PERFIL.AGENTE), asyncHandler(clienteController.listar));
 
-// O cadastro de cliente é público (/cadastro/cliente).
+
 router.get('/novo', (req, res) => res.redirect('/'));
 
 router.get('/:id', asyncHandler(clienteController.detalhar));

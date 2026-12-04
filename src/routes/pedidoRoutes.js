@@ -30,7 +30,7 @@ router.post('/:id/cancelar', soCliente, asyncHandler(pedidoController.cancelar))
 router.post('/:id/avaliar', soAgente, asyncHandler(pedidoController.avaliar));
 router.post('/:id/executar', soAgente, asyncHandler(pedidoController.executar));
 
-// Contrato de crédito associado ao pedido (somente agente do tipo Banco).
+
 router.get('/:pedidoId/contrato/novo', exigirBanco, asyncHandler(contratoController.formularioNovo));
 router.post('/:pedidoId/contrato', exigirBanco, asyncHandler(contratoController.criar));
 

@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const { PARECER } = require('../utils/constantes');
 
 const avaliacaoSchema = new mongoose.Schema({
-    // Um pedido recebe no máximo uma avaliação (0..1).
+    
     pedido: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'PedidoAluguel',
@@ -11,7 +11,7 @@ const avaliacaoSchema = new mongoose.Schema({
         unique: true
     },
 
-    // RN05: registra qual agente realizou a avaliação.
+    
     agente: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Usuario',

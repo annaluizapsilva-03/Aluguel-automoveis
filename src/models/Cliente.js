@@ -4,7 +4,7 @@ const Usuario = require('./Usuario');
 const { PERFIL, MAX_VINCULOS } = require('../utils/constantes');
 const { cpfValido, somenteDigitos } = require('../utils/validacao');
 
-// Rendimento associado a uma entidade empregadora (classe "Rendimento").
+
 const rendimentoSchema = new mongoose.Schema({
     entidadeEmpregadora: {
         type: String,
@@ -50,7 +50,7 @@ const clienteSchema = new mongoose.Schema({
         trim: true
     },
 
-    // RN06: no máximo três vínculos empregatícios/rendimentos por cliente.
+    
     rendimentos: {
         type: [rendimentoSchema],
         default: [],

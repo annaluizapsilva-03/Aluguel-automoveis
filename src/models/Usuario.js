@@ -4,8 +4,7 @@ const bcrypt = require('bcryptjs');
 const { PERFIL } = require('../utils/constantes');
 const { emailValido, normalizarEmail } = require('../utils/validacao');
 
-// Documento base da coleção "usuarios". Cliente e Agente são discriminators
-// (herança do diagrama de classes), diferenciados pelo campo "perfil".
+
 const usuarioSchema = new mongoose.Schema({
     nome: {
         type: String,
@@ -25,7 +24,7 @@ const usuarioSchema = new mongoose.Schema({
         }
     },
 
-    // Nunca é retornado nas consultas, a menos que seja pedido explicitamente.
+    
     senhaHash: {
         type: String,
         required: true,

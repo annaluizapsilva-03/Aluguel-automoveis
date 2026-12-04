@@ -11,8 +11,7 @@ const router = express.Router();
 router.param('id', validarId);
 router.use(exigirLogin);
 
-// Cliente consulta os contratos dos seus pedidos; banco, os que concedeu.
-// Empresas (agente do tipo Empresa) não concedem crédito e não têm lista própria.
+
 function clienteOuBanco(req, res, next) {
     const u = req.usuario;
 

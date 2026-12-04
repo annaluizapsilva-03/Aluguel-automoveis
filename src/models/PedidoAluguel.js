@@ -65,14 +65,14 @@ const pedidoSchema = new mongoose.Schema({
         index: true
     },
 
-    // Agente responsável pela análise (preenchido quando o pedido é avaliado).
+   
     agente: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Usuario',
         default: null
     },
 
-    // Histórico de mudanças de status (consulta do cliente e rastreabilidade).
+    
     historico: {
         type: [historicoSchema],
         default: []

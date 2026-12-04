@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const { PERFIL, TIPO_AGENTE, SITUACAO_CREDITO } = require('../utils/constantes');
 
 const contratoSchema = new mongoose.Schema({
-    // Um pedido tem no máximo um contrato de crédito (0..1).
+    
     pedido: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'PedidoAluguel',
@@ -11,7 +11,7 @@ const contratoSchema = new mongoose.Schema({
         unique: true
     },
 
-    // RN07: o contrato deve ser concedido por um agente do tipo BANCO.
+    
     banco: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Usuario',

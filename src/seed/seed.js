@@ -1,11 +1,4 @@
-// Popula o banco com dados de exemplo (usuários, automóveis, pedidos,
-// avaliações e um contrato de crédito), passando pelas mesmas regras de negócio
-// da aplicação.
-//
-//   npm run seed             -> só popula se o banco estiver vazio
-//   npm run seed -- --limpar -> apaga os dados do sistema e popula novamente
-//
-// Senha de todos os usuários de exemplo: senha1234
+
 
 require('dotenv').config();
 
@@ -87,7 +80,7 @@ async function popular() {
         rendimentos: [{ entidadeEmpregadora: 'Colégio Gama', valor: 4200 }]
     });
 
-    // Proprietários variados: banco, empresa e cliente.
+    
     const [civic, onix, hb20, kwid] = await Automovel.create([
         {
             marca: 'Honda', modelo: 'Civic', ano: 2022, placa: 'ABC1D23',
@@ -116,7 +109,7 @@ async function popular() {
         automovel: String(onix._id), dataInicio: daqui(10), dataFim: daqui(14)
     });
 
-    // 2) Pedido aprovado com contrato de crédito.
+    
     const aprovado = await pedidoService.criar(maria._id, {
         automovel: String(civic._id), dataInicio: daqui(20), dataFim: daqui(27)
     });
@@ -128,7 +121,7 @@ async function popular() {
         valorFinanciado: 1540, prazoMeses: 6, situacao: 'APROVADO'
     });
 
-    // 3) Pedido em execução.
+    
     const execucao = await pedidoService.criar(joao._id, {
         automovel: String(hb20._id), dataInicio: daqui(1), dataFim: daqui(5)
     });
@@ -137,7 +130,7 @@ async function popular() {
     });
     await pedidoService.executar(execucao._id, empresa);
 
-    // 4) Pedido reprovado.
+    
     const reprovado = await pedidoService.criar(joao._id, {
         automovel: String(civic._id), dataInicio: daqui(40), dataFim: daqui(60)
     });
@@ -146,7 +139,7 @@ async function popular() {
         observacao: 'Renda insuficiente para o período solicitado.'
     });
 
-    // 5) Pedido cancelado pelo cliente.
+   
     const cancelado = await pedidoService.criar(maria._id, {
         automovel: String(kwid._id), dataInicio: daqui(30), dataFim: daqui(32)
     });

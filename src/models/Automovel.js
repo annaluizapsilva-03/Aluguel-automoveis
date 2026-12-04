@@ -44,7 +44,7 @@ const automovelSchema = new mongoose.Schema({
         }
     },
 
-    // "Matrícula ou identificador do veículo" (ex.: RENAVAM).
+    
     matricula: {
         type: String,
         required: [true, 'A matrícula/identificador do veículo é obrigatória.'],
@@ -52,8 +52,7 @@ const automovelSchema = new mongoose.Schema({
         trim: true
     },
 
-    // Proprietário atual: um Cliente, uma Empresa ou um Banco (Cliente/Agente
-    // são ambos documentos da coleção "usuarios").
+    
     proprietario: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Usuario',
@@ -66,7 +65,7 @@ const automovelSchema = new mongoose.Schema({
         required: true
     },
 
-    // Funcionalidades adicionais (não exigidas pelo enunciado).
+    
     valorDiaria: {
         type: Number,
         default: 0,
