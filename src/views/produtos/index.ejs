@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automóveis | Alugô</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="topo">
+            <div>
+                <p class="marca">ALUGÔ</p>
+                <h1>Nossos automóveis</h1>
+            </div>
+
+            <a href="/produtos/novo" class="botao">
+                Cadastrar automóvel
+            </a>
+        </header>
+
+        <section class="produtos">
+
+            <% produtos.forEach(produto => { %>
+
+                <article class="card-produto">
+
+                    <img
+                        src="<%= produto.imagem %>"
+                        alt="<%= produto.marca %> <%= produto.modelo %>"
+                        onerror="this.src='/images/carro-padrao.png'"
+                    >
+
+                    <div class="conteudo-card">
+
+                        <h2>
+                            <%= produto.marca %> <%= produto.modelo %>
+                        </h2>
+
+                        <p>Ano: <%= produto.ano %></p>
+
+                        <p>Placa: <%= produto.placa %></p>
+
+                        <p class="preco">
+                            R$ <%= Number(produto.valorDiaria).toFixed(2) %> / diária
+                        </p>
+
+                        <div class="acoes">
+
+                            <a href="/produtos/<%= produto._id %>/editar">
+                                Editar
+                            </a>
+
+                            <form
+                                action="/produtos/<%= produto._id %>/excluir"
+                                method="POST"
+                                onsubmit="return confirm('Deseja excluir este automóvel?')"
+                            >
+                                <button type="submit">
+                                    Excluir
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            <% }) %>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
