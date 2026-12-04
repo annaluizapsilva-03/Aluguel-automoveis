@@ -429,13 +429,6 @@ Os status do pedido são os cinco sugeridos pelo enunciado; **nenhum status adic
 
 ---
 
-## 🙏 Agradecimentos
-
-- Ao professor **João Paulo Aramuni** e à **PUC Minas**, pela orientação e pelo template do projeto.
-- À comunidade open source das bibliotecas utilizadas.
-
----
-
 ## 📄 Licença
 
 Este projeto é distribuído sob a **[Licença MIT](LICENSE)**.
